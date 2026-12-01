@@ -9,10 +9,25 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)   # lets clangd/VS Code see your flags
 add_compile_options(-Wall -Wextra -Wno-sign-compare -fsanitize=address,undefined)
 add_link_options(-fsanitize=address,undefined)
 
-# One executable per file in leetcode/, named after the file
-file(GLOB PROBLEMS CONFIGURE_DEPENDS 2026/*.cpp)
-foreach(src ${PROBLEMS})
+# One executable per solution file: <year>/day_N.cpp -> target <year>_day_N
+# Puzzle inputs live in inputs/<year>/day_N.txt (gitignored)
+file(GLOB SOLUTIONS CONFIGURE_DEPENDS ${CMAKE_SOURCE_DIR}/[0-9][0-9][0-9][0-9]/*.cpp)
+foreach(src ${SOLUTIONS})
   get_filename_component(name ${src} NAME_WE)
-  add_executable(${name} ${src})
-  add_custom_target(run-${name} COMMAND ${name} DEPENDS ${name} USES_TERMINAL)
+  get_filename_component(dir ${src} DIRECTORY)
+  get_filename_component(year ${dir} NAME)
+  set(target ${year}_${name})
+
+  add_executable(${target} ${src})
+  set_target_properties(${target} PROPERTIES
+    OUTPUT_NAME ${name}
+    RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/${year})
+  target_include_directories(${target} PRIVATE ${CMAKE_SOURCE_DIR}/include)
+  target_compile_definitions(${target} PRIVATE
+    AOC_YEAR="${year}"
+    AOC_INPUT_DIR="${CMAKE_SOURCE_DIR}/inputs")
+
+  add_custom_target(run-${target}
+    COMMAND ${target}
+    DEPENDS ${target} USES_TERMINAL)
 endforeach()

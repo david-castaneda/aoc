@@ -5,5 +5,10 @@ cmake = "3.31"
 run = "cmake -S . -B build"
 
 [tasks.build-and-run]
-usage = 'arg "<problem>"'
-run = 'cmake --build build --target run-$(basename "${usage_problem}" .cpp)'
+usage = 'arg "<problem>" help="path to a solution, e.g. 2026/day_1.cpp"'
+depends = ["configure"]
+run = """
+year=$(basename "$(dirname "$(realpath "${usage_problem}")")")
+name=$(basename "${usage_problem}" .cpp)
+cmake --build build --target "run-${year}_${name}"
+"""
