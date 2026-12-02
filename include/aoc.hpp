@@ -34,6 +34,18 @@ inline std::string read_input(const std::string &name) {
     return ss.str();
 }
 
+// Whole file as one string, with leading/trailing whitespace (e.g. the final
+// newline) stripped. Handy for single-line inputs.
+inline std::string read_string(const std::string &name) {
+    std::string s = read_input(name);
+    const char *ws = " \t\r\n";
+    auto first = s.find_first_not_of(ws);
+    if (first == std::string::npos)
+        return "";
+    auto last = s.find_last_not_of(ws);
+    return s.substr(first, last - first + 1);
+}
+
 // One entry per line (trailing newline doesn't add an empty entry).
 inline std::vector<std::string> read_lines(const std::string &name) {
     std::istringstream in(read_input(name));
