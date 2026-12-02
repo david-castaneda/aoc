@@ -14,8 +14,8 @@ int main() {
        the robot to travel?
    */
     int ans_pt1 = 0;
-
     char cur = 'r'; // initial robot position
+
     for (char next : input) {
         if (cur == next) {
             // fixed wrap around
@@ -53,6 +53,7 @@ int main() {
 
     int ans_pt2 = 0;
     char prev = 'r'; // initial robot position
+
     for (char c : reverse_order_starting_from_r) {
         if (!freq.contains(c)) {
             continue; // skip any character not in the input
