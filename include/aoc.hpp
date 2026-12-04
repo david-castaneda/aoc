@@ -64,4 +64,26 @@ inline std::vector<long long> read_numbers(const std::string &name) {
     return nums;
 }
 
+inline std::vector<std::vector<char>>
+read_char_matrix(const std::string &name) {
+    std::vector<std::string> input(read_lines(name));
+
+    int cols = input.size();
+    int rows = input[0].length();
+    std::vector<std::vector<char>> m(cols, std::vector<char>(rows, '.'));
+
+    int i = 0;
+    int j = 0;
+    for (std::string line : input) {
+        for (char c : line) {
+            m[i][j] = c;
+            j++;
+        }
+        j = 0;
+        i++;
+    }
+
+    return m;
+}
+
 } // namespace aoc
